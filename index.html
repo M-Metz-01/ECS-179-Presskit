@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wild Card – Press Kit</title>
+<meta name="claude:search" content="Press kit page for Wild Card, a pixel-art puzzle platformer where animal cards give the player powers. A looping seasonal pixel-art scene fills the background behind a big centred logo, with cream panels for the game description, factsheet, features, flippable card gallery, screenshots, logo and art credits.">
+<meta name="description" content="Press kit for Wild Card, a 2D pixel-art puzzle platformer where your powers come from a hand of animal cards.">
+<meta property="og:title" content="Wild Card – Press Kit">
+<meta property="og:description" content="A 2D pixel-art puzzle platformer where your powers come from a hand of animal cards. Free to play in your browser.">
+<meta property="og:image" content="images/screenshots/title_screen.png">
+<link rel="icon" href="images/cards/frog_full.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --panel: rgba(251, 243, 226, 0.94);
+    --panel-solid: #fbf3e2;
+    --panel-edge: #6b4a32;
+    --wood: #6b4a32;
+    --ink: #3a2a1e;
+    --muted: #7a6450;
+    --autumn: #e8662f;
+    --autumn-dark: #b8432a;
+    --leaf: #5aa83c;
+    --leaf-dark: #3c7a26;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Nunito", system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: #50bbff;
+  }
+  img { max-width: 100%; display: block; }
+  .pixel { image-rendering: pixelated; image-rendering: crisp-edges; }
+  a { color: var(--autumn-dark); font-weight: 700; }
+  a:hover { color: var(--autumn); }
+  h1, h2, h3 { font-family: "Pixelify Sans", "Nunito", sans-serif; line-height: 1.15; margin: 0 0 .6em; }
+  h2 { font-size: 2rem; color: var(--wood); }
+
+  /* ---------- Season background (whole page) ---------- */
+  .bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    background: #50bbff url("images/seasons_poster.jpg") center / cover no-repeat;
+  }
+  .bg video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: pixelated;
+  }
+
+  /* ---------- Title screen ---------- */
+  .hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px 90px;
+    position: relative;
+  }
+  .hero h1 { margin: 0; }
+  .hero .logo {
+    width: min(760px, 88vw, 72vh);
+    filter: drop-shadow(0 6px 0 rgba(58, 42, 30, .45));
+    animation: bob 4s ease-in-out infinite;
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .tagline {
+    margin: 14px 0 22px;
+    background: var(--panel);
+    border: 4px solid var(--panel-edge);
+    border-radius: 10px;
+    padding: 10px 24px;
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: clamp(1.05rem, 2.4vw, 1.5rem);
+    box-shadow: 0 5px 0 rgba(58, 42, 30, .35);
+    max-width: 860px;
+  }
+  .hero-buttons { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+  .btn {
+    display: inline-block;
+    padding: 12px 26px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 1.3rem;
+    border: 4px solid;
+    transition: transform .1s, box-shadow .1s;
+  }
+  .btn-play { background: var(--leaf); color: #fff; border-color: var(--leaf-dark); box-shadow: 0 5px 0 var(--leaf-dark); }
+  .btn-play:hover { color: #fff; transform: translateY(3px); box-shadow: 0 2px 0 var(--leaf-dark); }
+  .btn-alt { background: var(--panel-solid); color: var(--wood); border-color: var(--wood); box-shadow: 0 5px 0 var(--wood); }
+  .btn-alt:hover { color: var(--wood); transform: translateY(3px); box-shadow: 0 2px 0 var(--wood); }
+  .scroll-cue {
+    position: absolute;
+    bottom: 22px; left: 50%;
+    transform: translateX(-50%);
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--panel);
+    border: 3px solid var(--wood);
+    display: grid; place-items: center;
+    text-decoration: none;
+    color: var(--wood);
+    font-size: 1.3rem;
+    animation: nudge 1.8s ease-in-out infinite;
+  }
+  @keyframes nudge {
+    0%, 100% { transform: translate(-50%, 0); }
+    50% { transform: translate(-50%, 6px); }
+  }
+
+  /* ---------- Content panels ---------- */
+  main {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 10px 20px 60px;
+    display: grid;
+    gap: 28px;
+  }
+  .panel {
+    background: var(--panel);
+    border: 4px solid var(--panel-edge);
+    border-radius: 14px;
+    padding: 30px 34px;
+    box-shadow: 0 6px 0 rgba(58, 42, 30, .35);
+    scroll-margin-top: 20px;
+  }
+  .panel p { margin: 0 0 1em; }
+  .panel p:last-child { margin-bottom: 0; }
+  .lede { font-size: 1.25rem; font-weight: 600; }
+
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 34px;
+    align-items: start;
+  }
+  .facts {
+    margin: 0;
+    background: rgba(255, 255, 255, .55);
+    border: 3px dashed #c9a878;
+    border-radius: 10px;
+    padding: 6px 18px 16px;
+  }
+  .facts dt {
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: .9rem;
+    color: var(--muted);
+    margin-top: 10px;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+  }
+  .facts dd { margin: 0; font-weight: 700; }
+
+  ul.features {
+    padding: 0; margin: 0; list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 30px;
+  }
+  ul.features li { position: relative; padding-left: 28px; }
+  ul.features li::before {
+    content: "";
+    position: absolute; left: 3px; top: 8px;
+    width: 12px; height: 12px;
+    background: var(--autumn);
+    transform: rotate(45deg);
+  }
+
+  /* ---------- Cards ---------- */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 14px;
+  }
+  .card { perspective: 700px; text-align: center; cursor: pointer; outline: none; }
+  .card-inner {
+    position: relative;
+    aspect-ratio: 100 / 140;
+    transition: transform .5s;
+    transform-style: preserve-3d;
+  }
+  .card:hover .card-inner, .card:focus-visible .card-inner, .card.flipped .card-inner { transform: rotateY(180deg); }
+  .card-face { position: absolute; inset: 0; backface-visibility: hidden; }
+  .card-face img { width: 100%; height: 100%; }
+  .card-back { transform: rotateY(180deg); }
+  .card-name { font-family: "Pixelify Sans", sans-serif; margin-top: 8px; font-size: 1.05rem; }
+  .card-power { font-size: .82rem; color: var(--muted); line-height: 1.3; }
+  .hint { font-size: .9rem; color: var(--muted); margin-top: 14px; }
+
+  /* ---------- Screenshots ---------- */
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .shots a {
+    display: block;
+    border: 3px solid var(--wood);
+    border-radius: 6px;
+    overflow: hidden;
+    background: #50bbff;
+  }
+  .shots a:hover { border-color: var(--autumn); }
+  .shots img { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+  .shots .big { grid-column: span 2; grid-row: span 2; }
+
+
+  .logo-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .logo-tile { border-radius: 8px; padding: 24px; display: flex; align-items: center; justify-content: center; }
+  .logo-tile.light { background: #50bbff; }
+  .logo-tile.dark { background: #2b2233; }
+  .logo-tile img { max-height: 170px; }
+
+  table.credits { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  table.credits th, table.credits td { text-align: left; padding: 7px 8px; border-bottom: 1px solid #c9a878; vertical-align: top; }
+  table.credits th { font-family: "Pixelify Sans", sans-serif; color: var(--wood); font-weight: 500; }
+
+  footer {
+    text-align: center;
+    padding: 22px;
+    background: rgba(107, 74, 50, .95);
+    color: #f3e2c3;
+    font-size: .9rem;
+  }
+  footer a { color: #fff; }
+
+  .lightbox {
+    position: fixed; inset: 0;
+    background: rgba(20, 14, 10, .9);
+    display: none;
+    align-items: center; justify-content: center;
+    padding: 24px;
+    z-index: 10;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-height: 92vh; border: 4px solid #f3e2c3; border-radius: 6px; }
+
+  @media (max-width: 900px) {
+    .cards { grid-template-columns: repeat(4, 1fr); }
+    .shots { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 700px) {
+    .intro-grid, ul.features, .logo-row { grid-template-columns: 1fr; }
+    .panel { padding: 22px 20px; }
+    .shots { grid-template-columns: 1fr; }
+    .shots .big { grid-column: auto; grid-row: auto; }
+    h2 { font-size: 1.7rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero .logo, .scroll-cue { animation: none; }
+    .card-inner { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+  <video id="bg-video" src="images/seasons_loop.mp4" poster="images/seasons_poster.jpg" autoplay muted loop playsinline></video>
+</div>
+
+<header class="hero">
+  <h1><img class="logo" src="images/logo.png" alt="Wild Card"></h1>
+  <p class="tagline">A pixel-art puzzle platformer where your powers come from a hand of cards</p>
+  <div class="hero-buttons">
+    <a class="btn btn-play" href="https://needaname132.itch.io/wild-card">▶ Play free in your browser</a>
+    <a class="btn btn-alt" href="#about">Press kit ↓</a>
+  </div>
+  <a class="scroll-cue" href="#about" aria-label="Scroll to the press kit">▾</a>
+</header>
+
+<main>
+
+  <section class="panel" id="about">
+    <div class="intro-grid">
+      <div>
+        <h2>About the game</h2>
+        <p class="lede">A wizard has summoned you into a world of changing seasons. Your only way forward? Borrow the powers of animals.</p>
+        <p>Each level hides animal cards, and playing one turns you into that animal for a moment: leap high as a frog, double jump as a bunny, glide as a bat, dash as a hedgehog, cling to walls as a spider, shrink as a mouse, sprint as a cat, or slow time as a snail.</p>
+        <p>The catch is that every card is used up when you play it. Each level becomes a small puzzle about which cards to spend, and in what order, to get past spikes, saws and arrow traps and reach the exit portal. Chain cards together in mid-air, like a bunny double jump straight into a hedgehog dash, and you'll reach places that looked impossible.</p>
+      </div>
+      <dl class="facts">
+        <dt>Developer</dt><dd>Wild Card Team</dd>
+        <dt>Release date</dt><dd>December 7, 2026</dd>
+        <dt>Platform</dt><dd>Web browser (HTML5)</dd>
+        <dt>Price</dt><dd>Free</dd>
+        <dt>Genre</dt><dd>2D puzzle platformer</dd>
+        <dt>Engine</dt><dd>Godot 4</dd>
+        <dt>Levels</dt><dd>14, across four seasons</dd>
+        <dt>Links</dt>
+        <dd><a href="https://needaname132.itch.io/wild-card">itch.io</a> · <a href="https://github.com/wall-ucd/Wild_Card">GitHub</a></dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="panel" id="features">
+    <h2>Features</h2>
+    <ul class="features">
+      <li><strong>Eight animal powers.</strong> Jump boost, double jump, glide, dash, speed boost, slow time, wall jump and shrink.</li>
+      <li><strong>Every card counts.</strong> Cards are used up when played, so each level is a puzzle about what to spend and when.</li>
+      <li><strong>Combos.</strong> Chain cards mid-air, or start a cat sprint before a frog leap to fly even further.</li>
+      <li><strong>Four seasonal worlds.</strong> Grassland, autumn forest, winter and tropics, with layered parallax backgrounds.</li>
+      <li><strong>A story that teaches.</strong> The wizard guides you through an intro and pops in to explain each new card as you find it.</li>
+      <li><strong>Traps to outwit.</strong> Spikes, saws, shurikens, spears and arrow shooters, plus rune keys and locked rune doors.</li>
+    </ul>
+  </section>
+
+  <section class="panel" id="cards">
+    <h2>The Cards</h2>
+    <div class="cards" id="card-grid"></div>
+    <p class="hint">Hover over (or tap) a card to see how it looks in your hand.</p>
+  </section>
+
+  <section class="panel" id="screenshots">
+    <h2>Screenshots</h2>
+    <div class="shots">
+      <a class="big" href="images/screenshots/autumn_forest.png"><img class="pixel" src="images/screenshots/autumn_forest.png" alt="An autumn forest level full of cards and spikes"></a>
+      <a href="images/screenshots/intro_wizard.png"><img class="pixel" src="images/screenshots/intro_wizard.png" alt="The wizard greets the player in the intro level"></a>
+      <a href="images/screenshots/winter_saw.png"><img class="pixel" src="images/screenshots/winter_saw.png" alt="A winter level with a large spinning saw"></a>
+      <a href="images/screenshots/autumn_climb.png"><img class="pixel" src="images/screenshots/autumn_climb.png" alt="An autumn level with platforms between tall trees"></a>
+      <a href="images/screenshots/grassland_traps.png"><img class="pixel" src="images/screenshots/grassland_traps.png" alt="A grassland level with spear traps"></a>
+      <a href="images/screenshots/title_screen.png"><img class="pixel" src="images/screenshots/title_screen.png" alt="The title screen"></a>
+    </div>
+  </section>
+
+  <section class="panel" id="logo">
+    <h2>Logo</h2>
+    <div class="logo-row">
+      <div class="logo-tile light"><img src="images/logo.png" alt="Wild Card logo on a sky-blue background"></div>
+      <div class="logo-tile dark"><img src="images/logo.png" alt="Wild Card logo on a dark background"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="credits">
+    <h2>Art Credits</h2>
+    <p>Wild Card uses art from these creators, often edited for the game. Full details and licenses are in the <a href="https://github.com/wall-ucd/Wild_Card#art-assets">project README</a>.</p>
+    <table class="credits">
+      <thead><tr><th>Asset</th><th>Creator</th></tr></thead>
+      <tbody>
+        <tr><td>Seasonal Tilesets</td><td>GrafxKid</td></tr>
+        <tr><td>Swamp tileset, Owlet Monster player</td><td>CraftPix</td></tr>
+        <tr><td>Frog, bat and cat sprites, axolotl</td><td>Pop Shop Packs</td></tr>
+        <tr><td>Mouse sprite (Rodents, Rat Rework)</td><td>Tuomo Untinen (Reemax) &amp; Jordan Irwin (AntumDeluge), CC BY 3.0 / CC BY-SA 3.0</td></tr>
+        <tr><td>Hedgehog sprite</td><td>dustdfg, CC BY-SA 4.0</td></tr>
+        <tr><td>Bunny sprite</td><td>Last tick</td></tr>
+        <tr><td>Snail sprite</td><td>Jitsu Koan, credit to TheRealFusion</td></tr>
+        <tr><td>Spider sprite</td><td>Elthen's Pixel Art Shop</td></tr>
+        <tr><td>Clock</td><td>Bont</td></tr>
+        <tr><td>Wizard</td><td>Tnypixels</td></tr>
+        <tr><td>Portals, runes, status auras</td><td>Mira Forge</td></tr>
+        <tr><td>Traps, smoke effects</td><td>BDragon1727</td></tr>
+        <tr><td>Spikes</td><td>Omniclause</td></tr>
+        <tr><td>Effects (FX062)</td><td>NYKNCK</td></tr>
+        <tr><td>UI, dialogue box and pixel font (Sprout Lands)</td><td>Cup Nooble</td></tr>
+        <tr><td>Card base</td><td>guawoo</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel" id="contact">
+    <h2>Contact</h2>
+    <p>For questions about Wild Card, reach the team through the <a href="https://github.com/wall-ucd/Wild_Card">GitHub repository</a> or the <a href="https://needaname132.itch.io/wild-card">itch.io page</a>.</p>
+  </section>
+
+</main>
+
+<footer>
+  Wild Card © 2026 the Wild Card Team · Screenshots and logo may be used for coverage of the game.
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Screenshot viewer"><img alt=""></div>
+
+<script>
+  const cards = [
+    ["frog", "Frog", "Jump boost"],
+    ["bunny", "Bunny", "Double jump"],
+    ["bat", "Bat", "Glide"],
+    ["hedgehog", "Hedgehog", "Dash"],
+    ["cat", "Cat", "Speed boost"],
+    ["snail", "Snail", "Slow time"],
+    ["spider", "Spider", "Wall jump"],
+    ["mouse", "Mouse", "Shrink"]
+  ];
+  const grid = document.getElementById("card-grid");
+  for (const [id, name, power] of cards) {
+    const el = document.createElement("div");
+    el.className = "card";
+    el.tabIndex = 0;
+    el.innerHTML = `
+      <div class="card-inner">
+        <div class="card-face"><img class="pixel" src="images/cards/${id}_full.png" alt="${name} card"></div>
+        <div class="card-face card-back"><img class="pixel" src="images/cards/${id}.png" alt="${name} card as it appears in your hand"></div>
+      </div>
+      <div class="card-name">${name}</div>
+      <div class="card-power">${power}</div>`;
+    el.addEventListener("click", () => el.classList.toggle("flipped"));
+    grid.appendChild(el);
+  }
+
+  const lb = document.getElementById("lightbox");
+  const lbImg = lb.querySelector("img");
+  document.querySelectorAll(".shots a").forEach(a => {
+    a.addEventListener("click", e => {
+      e.preventDefault();
+      lbImg.src = a.href;
+      lbImg.alt = a.querySelector("img").alt;
+      lb.classList.add("open");
+    });
+  });
+  lb.addEventListener("click", () => lb.classList.remove("open"));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("open"); });
+
+  // Keep the background still for people who ask for less motion.
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const v = document.getElementById("bg-video");
+    v.removeAttribute("autoplay");
+    v.pause();
+  }
+</script>
+</body>
+</html>
